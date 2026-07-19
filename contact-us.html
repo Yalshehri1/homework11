@@ -3,418 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تواصل مع فريق Your Green House للحصول على مساعدة في اختيار النباتات والعناية بها.">
   <title>اتصل بنا | Your Green House</title>
-
   <style>
-    :root {
-      --deep-green: #123c2a;
-      --green: #4d8a3f;
-      --soft-green: #6eaa51;
-      --light-green: #e2eeda;
-      --cream: #f7faf6;
-      --text: #355545;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(159, 202, 124, .35), transparent 28%),
-        radial-gradient(circle at 85% 80%, rgba(110, 170, 81, .20), transparent 30%),
-        var(--cream);
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(115deg, rgba(247,250,246,.76), rgba(226,238,218,.58));
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(255,255,255,.58);
-      border-top: 0;
-      border-radius: 0 0 30px 30px;
-      box-shadow: 0 10px 25px rgba(18,60,42,.10);
-    }
-
-    .header-wrap {
-      max-width: 1180px;
-      height: 78px;
-      margin: auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      direction: ltr;
-    }
-
-    .brand {
-      color: var(--deep-green);
-      text-decoration: none;
-      font-size: 1.3rem;
-      font-weight: 800;
-      letter-spacing: -.6px;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand span { color: var(--soft-green); }
-    .brand > span { color: var(--deep-green); }
-
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid #9fca7c;
-      background: #fff;
-      box-shadow: 0 4px 12px rgba(18, 60, 42, .18);
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      direction: rtl;
-    }
-
-    .main-nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: .94rem;
-      font-weight: 600;
-      transition: color .2s ease;
-    }
-
-    .main-nav a:hover,
-    .main-nav a.active { color: var(--green); }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      direction: rtl;
-    }
-
-    .header-icon {
-      border: 0;
-      background: transparent;
-      color: var(--deep-green);
-      cursor: pointer;
-      font-size: 1.25rem;
-      padding: 8px;
-    }
-
-    .shop-btn {
-      background: var(--deep-green);
-      color: white;
-      border-radius: 999px;
-      padding: 11px 18px;
-      text-decoration: none;
-      font-size: .88rem;
-      font-weight: 700;
-    }
-
-    .menu-toggle { display: none; }
-
-    .contact-page {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 72px 24px;
-    }
-
-    .contact-intro {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 42px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--green);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0;
-      color: var(--deep-green);
-      font-size: clamp(2rem, 5vw, 3.4rem);
-    }
-
-    .contact-intro p {
-      font-size: 1.05rem;
-      line-height: 1.9;
-      margin: 18px 0 0;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .contact-card {
-      padding: 32px;
-      border: 1px solid rgba(255,255,255,.7);
-      border-radius: 28px;
-      background: rgba(255,255,255,.50);
-      box-shadow: 0 14px 35px rgba(18,60,42,.09);
-      backdrop-filter: blur(12px);
-    }
-
-    .contact-card h2 {
-      color: var(--deep-green);
-      margin: 0 0 12px;
-      font-size: 1.45rem;
-    }
-
-    .contact-card > p {
-      margin: 0 0 25px;
-      line-height: 1.8;
-    }
-
-    .contact-options {
-      display: grid;
-      gap: 14px;
-    }
-
-    .contact-option {
-      display: block;
-      padding: 16px;
-      color: var(--text);
-      text-decoration: none;
-      background: rgba(226,238,218,.60);
-      border-radius: 18px;
-      transition: transform .2s ease, background .2s ease;
-    }
-
-    .contact-option:hover {
-      background: rgba(206,229,190,.85);
-      transform: translateY(-2px);
-    }
-
-    .contact-option strong {
-      display: block;
-      color: var(--deep-green);
-      margin-bottom: 5px;
-    }
-
-    form { display: grid; gap: 16px; }
-
-    label {
-      color: var(--deep-green);
-      font-weight: 700;
-      font-size: .92rem;
-    }
-
-    input, textarea {
-      width: 100%;
-      margin-top: 7px;
-      padding: 13px 15px;
-      color: var(--text);
-      font: inherit;
-      background: rgba(255,255,255,.72);
-      border: 1px solid rgba(110,170,81,.35);
-      border-radius: 14px;
-      outline: none;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 4px rgba(110,170,81,.15);
-    }
-
-    textarea {
-      min-height: 135px;
-      resize: vertical;
-    }
-
-    .send-btn {
-      justify-self: start;
-      border: 0;
-      border-radius: 999px;
-      padding: 13px 24px;
-      color: #fff;
-      background: var(--deep-green);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform .2s ease, background .2s ease;
-    }
-
-    .send-btn:hover {
-      background: var(--green);
-      transform: translateY(-2px);
-    }
-
-    .form-message {
-      display: none;
-      margin: 0;
-      padding: 12px 15px;
-      border-radius: 12px;
-      color: var(--deep-green);
-      background: rgba(159,202,124,.28);
-      font-weight: 700;
-    }
-
-    .form-message.show { display: block; }
-
-    footer {
-      padding: 20px;
-      text-align: center;
-      color: #5c7465;
-      font-size: .9rem;
-    }
-
-    @media (max-width: 760px) {
-      .header-wrap { height: 68px; padding: 0 18px; }
-      .brand { font-size: 1.08rem; gap: 8px; }
-      .brand-logo { width: 39px; height: 39px; }
-      .menu-toggle { display: block; }
-      .shop-btn { display: none; }
-      .site-header { border-radius: 0 0 22px 22px; }
-
-      .main-nav {
-        display: none;
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 68px;
-        padding: 18px 24px 22px;
-        background: rgba(247,250,246,.94);
-        flex-direction: column;
-        align-items: flex-start;
-        border-radius: 0 0 22px 22px;
-        box-shadow: 0 12px 20px rgba(18,60,42,.09);
-      }
-
-      .main-nav.open { display: flex; }
-      .contact-page { padding: 48px 18px; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .contact-card { padding: 24px; }
-    }
+    :root { --deep-green:#123c2a; --green:#4d8a3f; --soft-green:#6eaa51; --light-green:#e2eeda; --cream:#f7faf6; --text:#355545; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--text); font-family:Arial,sans-serif; background:radial-gradient(circle at 12% 15%,rgba(159,202,124,.35),transparent 28%),radial-gradient(circle at 85% 80%,rgba(110,170,81,.20),transparent 30%),var(--cream); }
+    .contact-page { max-width:1080px; margin:0 auto; padding:72px 24px; }
+    .contact-intro { text-align:center; max-width:660px; margin:0 auto 42px; }
+    .eyebrow { display:inline-block; color:var(--green); font-weight:700; margin-bottom:12px; }
+    h1 { margin:0; color:var(--deep-green); font-size:clamp(2rem,5vw,3.4rem); }
+    .contact-intro p { font-size:1.05rem; line-height:1.9; margin:18px 0 0; }
+    .contact-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:24px; align-items:stretch; }
+    .contact-card { padding:32px; border:1px solid rgba(255,255,255,.7); border-radius:28px; background:rgba(255,255,255,.50); box-shadow:0 14px 35px rgba(18,60,42,.09); backdrop-filter:blur(12px); }
+    .contact-card h2 { color:var(--deep-green); margin:0 0 12px; font-size:1.45rem; }
+    .contact-card > p { margin:0 0 25px; line-height:1.8; }
+    .contact-options { display:grid; gap:14px; }
+    .contact-option { display:block; padding:16px; color:var(--text); text-decoration:none; background:rgba(226,238,218,.60); border-radius:18px; transition:transform .2s ease,background .2s ease; }
+    .contact-option:hover { background:rgba(206,229,190,.85); transform:translateY(-2px); }
+    .contact-option strong { display:block; color:var(--deep-green); margin-bottom:5px; }
+    #contact-form { display:grid; gap:16px; }
+    #contact-form label { color:var(--deep-green); font-weight:700; font-size:.92rem; }
+    #contact-form input,#contact-form textarea { width:100%; margin-top:7px; padding:13px 15px; color:var(--text); font:inherit; background:rgba(255,255,255,.72); border:1px solid rgba(110,170,81,.35); border-radius:14px; outline:none; }
+    #contact-form input:focus,#contact-form textarea:focus { border-color:var(--green); box-shadow:0 0 0 4px rgba(110,170,81,.15); }
+    #contact-form textarea { min-height:135px; resize:vertical; }
+    .send-btn { justify-self:start; border:0; border-radius:999px; padding:13px 24px; color:#fff; background:var(--deep-green); font:inherit; font-weight:700; cursor:pointer; transition:transform .2s ease,background .2s ease; }
+    .send-btn:hover { background:var(--green); transform:translateY(-2px); }
+    .form-message { display:none; margin:0; padding:12px 15px; border-radius:12px; color:var(--deep-green); background:rgba(159,202,124,.28); font-weight:700; }
+    .form-message.show { display:block; }
+    @media(max-width:760px) { .contact-page { padding:48px 18px; } .contact-grid { grid-template-columns:1fr; } .contact-card { padding:24px; } }
   </style>
 </head>
-
 <body>
-  <header class="site-header">
-    <div class="header-wrap">
-      <a class="brand" href="index.html" aria-label="your green house - الرئيسية">
-        <img class="brand-logo" src="media/plantPhoto.jpg" alt="شعار Your Green House">
-        <span>your <span>green</span> house</span>
-      </a>
-
-      <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
-        <a href="index.html#home">الرئيسية</a>
-        <a href="index.html#plants">النباتات</a>
-        <a href="index.html#benefits">لماذا نحن</a>
-        <a href="index.html#care">العناية</a>
-        <a class="active" href="contact-us.html">اتصل بنا</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="header-icon menu-toggle" id="menu-toggle"
-          aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">
-          ☰
-        </button>
-        <a class="shop-btn" href="index.html#plants">تسوّق الآن</a>
-      </div>
-    </div>
-  </header>
+  <!-- يُحمّل الشريط العلوي من header.html -->
+  <div id="site-header" aria-label="الشريط العلوي"></div>
 
   <main class="contact-page">
     <section class="contact-intro">
       <span class="eyebrow">نحب أن نسمع منك</span>
       <h1>دعنا نساعدك في اختيار نبتتك القادمة</h1>
-      <p>
-        سواء كنت تبحث عن نبتة تناسب منزلك، أو تحتاج إلى نصيحة للعناية بها،
-        فريق Your Green House موجود لمساعدتك.
-      </p>
+      <p>سواء كنت تبحث عن نبتة تناسب منزلك، أو تحتاج إلى نصيحة للعناية بها، فريق Your Green House موجود لمساعدتك.</p>
     </section>
 
     <section class="contact-grid">
       <aside class="contact-card">
         <h2>طرق التواصل</h2>
         <p>اختر الوسيلة الأنسب لك، وسنعود إليك في أقرب وقت ممكن.</p>
-
         <div class="contact-options">
-          <a class="contact-option" href="https://wa.me/966500000000" target="_blank" rel="noopener">
-            <strong>واتساب</strong>
-            <span>+966 50 000 0000</span>
-          </a>
-
-          <a class="contact-option" href="mailto:hello@yourgreenhouse.com">
-            <strong>البريد الإلكتروني</strong>
-            <span>hello@yourgreenhouse.com</span>
-          </a>
-
-          <div class="contact-option">
-            <strong>ساعات العمل</strong>
-            <span>يوميًا، 10 صباحًا — 10 مساءً</span>
-          </div>
+          <a class="contact-option" href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer"><strong>واتساب</strong><span>+966 50 000 0000</span></a>
+          <a class="contact-option" href="mailto:hello@yourgreenhouse.com"><strong>البريد الإلكتروني</strong><span>hello@yourgreenhouse.com</span></a>
+          <div class="contact-option"><strong>ساعات العمل</strong><span>يوميًا، 10 صباحًا — 10 مساءً</span></div>
         </div>
       </aside>
 
-      <section class="contact-card">
-        <h2>أرسل لنا رسالة</h2>
+      <section class="contact-card" aria-labelledby="form-title">
+        <h2 id="form-title">أرسل لنا رسالة</h2>
         <p>اكتب تفاصيل طلبك وسنتواصل معك قريبًا.</p>
-
-        <form id="contact-form">
-          <label>
-            الاسم
-            <input type="text" name="name" required minlength="2" maxlength="80" autocomplete="name">
-          </label>
-
-          <label>
-            البريد الإلكتروني
-            <input type="email" name="email" required maxlength="120" autocomplete="email">
-          </label>
-
-          <label>
-            رسالتك
-            <textarea name="message" required minlength="10" maxlength="1000"></textarea>
-          </label>
-
+        <form id="contact-form" novalidate>
+          <label>الاسم<input type="text" name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+          <label>البريد الإلكتروني<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+          <label>رسالتك<textarea name="message" required minlength="10" maxlength="1000"></textarea></label>
           <button class="send-btn" type="submit">إرسال الرسالة</button>
-          <p class="form-message" id="form-message" role="status"></p>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
       </section>
     </section>
   </main>
 
-  <footer>© 2026 Your Green House — نزرع الجمال في كل زاوية.</footer>
+  <!-- يُحمّل الشريط السفلي من footer.html -->
+  <div id="site-footer" aria-label="الشريط السفلي"></div>
 
   <script>
-    const menuToggle = document.querySelector('#menu-toggle');
-    const mainNav = document.querySelector('#main-nav');
+    async function loadComponent(targetId, fileName) {
+      const target = document.getElementById(targetId);
+      try {
+        const response = await fetch(fileName);
+        if (!response.ok) throw new Error(`Could not load ${fileName}`);
+        target.innerHTML = await response.text();
+      } catch (error) {
+        console.error(error);
+        target.innerHTML = '<p style="padding:16px;text-align:center">تعذر تحميل المكوّن.</p>';
+      }
+    }
+
     const contactForm = document.querySelector('#contact-form');
     const formMessage = document.querySelector('#form-message');
-
-    menuToggle?.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    contactForm?.addEventListener('submit', (event) => {
+    contactForm?.addEventListener('submit', event => {
       event.preventDefault();
-
-      if (!contactForm.checkValidity()) {
-        contactForm.reportValidity();
-        return;
-      }
-
+      if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
       formMessage.textContent = 'شكرًا لك! تم استلام رسالتك وسنتواصل معك قريبًا.';
       formMessage.classList.add('show');
       contactForm.reset();
+    });
+
+    Promise.all([loadComponent('site-header', 'header.html'), loadComponent('site-footer', 'footer.html')]).then(() => {
+      document.querySelectorAll('.main-nav a').forEach(link => {
+        if (link.getAttribute('href') === 'contact-us.html') link.classList.add('active');
+        else link.classList.remove('active');
+      });
+      const menuToggle = document.querySelector('#menu-toggle');
+      const mainNav = document.querySelector('#main-nav');
+      menuToggle?.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.querySelector('#newsletter-form')?.addEventListener('submit', event => {
+        event.preventDefault();
+        if (event.currentTarget.checkValidity()) { alert('شكرًا! تم تسجيل بريدك الإلكتروني.'); event.currentTarget.reset(); }
+      });
     });
   </script>
 </body>
