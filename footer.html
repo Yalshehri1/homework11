@@ -1,0 +1,30 @@
+<!-- Footer component | Your Green House -->
+<style>
+  .site-footer { font-family: Arial, sans-serif; background: #103626; color: #eaf3e8; padding: 66px 24px 24px; }
+  .footer-wrap { max-width: 1180px; margin: auto; }
+  .footer-top { display: grid; grid-template-columns: 1.45fr .8fr .8fr 1.15fr; gap: 38px; padding-bottom: 50px; }
+  .footer-brand { font-size: 1.35rem; font-weight: 800; margin: 0 0 14px; } .footer-brand span { color: #9dca76; }
+  .footer-text { max-width: 270px; color: #bcd0c0; font-size: .92rem; line-height: 1.8; }
+  .footer-title { color: white; margin: 4px 0 17px; font-size: 1rem; }
+  .footer-links { display: grid; gap: 11px; } .footer-links a { color: #bcd0c0; text-decoration: none; font-size: .9rem; }
+  .newsletter-form { display: flex; margin-top: 14px; } .newsletter-form input { min-width: 0; width: 100%; border: 0; padding: 13px 12px; outline: 0; border-radius: 7px 0 0 7px; }
+  .newsletter-form button { border: 0; padding: 0 15px; background: #86b760; color: #143a28; font-weight: bold; cursor: pointer; border-radius: 0 7px 7px 0; }
+  .footer-bottom { padding-top: 23px; border-top: 1px solid rgba(255,255,255,.15); color: #9db5a3; display: flex; justify-content: space-between; gap: 20px; font-size: .82rem; }
+  @media(max-width: 750px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-bottom { flex-direction: column; } }
+  @media(max-width: 460px) { .footer-top { grid-template-columns: 1fr; } }
+</style>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div><p class="footer-brand">your <span>green</span> house</p><p class="footer-text">نزرع الجمال في كل زاوية من بيتك، بنباتات صحية مختارة بعناية.</p></div>
+      <div><h3 class="footer-title">تسوّق</h3><div class="footer-links"><a href="#plants">نباتات داخلية</a><a href="#plants">نباتات سهلة العناية</a><a href="#plants">أصص وإكسسوارات</a></div></div>
+      <div><h3 class="footer-title">مساعدتك</h3><div class="footer-links"><a href="#care">دليل العناية</a><a href="#benefits">الشحن والإرجاع</a><a href="#contact">تواصل معنا</a></div></div>
+      <div><h3 class="footer-title">رسالة خضراء</h3><p class="footer-text">اشترك لتصلك نصائح العناية والعروض الموسمية.</p><form class="newsletter-form" id="newsletter-form"><input type="email" aria-label="البريد الإلكتروني" placeholder="بريدك الإلكتروني" required><button type="submit">إرسال</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Your Green House. جميع الحقوق محفوظة.</span><span>صُمم بحب للطبيعة 🌿</span></div>
+  </div>
+</footer>
+<script>
+  document.querySelector('#newsletter-form')?.addEventListener('submit', event => { event.preventDefault(); alert('شكرًا! تم تسجيل بريدك الإلكتروني.'); event.currentTarget.reset(); });
+</script>

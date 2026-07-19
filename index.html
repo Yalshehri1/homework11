@@ -1,0 +1,617 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your Green House - نباتات منزلية مختارة بعناية">
+  <title>Your Green House | نباتات تصنع بيتًا أجمل</title>
+
+  <style>
+    :root {
+      --forest: #123c2a;
+      --leaf: #649c49;
+      --cream: #f7faf6;
+      --ink: #19362a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: 590px;
+      overflow: hidden;
+      background: var(--forest);
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgba(8, 41, 27, .86) 0%,
+        rgba(12, 57, 35, .70) 42%,
+        rgba(12, 57, 35, .28) 100%
+      );
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(0deg, rgba(8, 41, 27, .34), transparent 42%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 55%;
+      padding: 80px 0;
+    }
+
+    .eyebrow {
+      color: #a9d685;
+      letter-spacing: 1px;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 17px 0;
+      color: #fff;
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, .22);
+    }
+
+    .hero p {
+      max-width: 490px;
+      color: #e5f0e2;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 15px 24px;
+      color: #143a28;
+      text-decoration: none;
+      font-weight: bold;
+      background: #9dca76;
+      border-radius: 999px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .20);
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      background: #c1e59e;
+      transform: translateY(-2px);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #d5e4d3;
+    }
+
+    .benefit {
+      padding: 33px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .benefit b {
+      display: block;
+      margin: 10px 0 7px;
+      color: var(--forest);
+    }
+
+    .benefit span {
+      color: #708176;
+      font-size: .9rem;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      margin: 8px 0;
+      color: var(--forest);
+      font-size: 2rem;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: #6c8071;
+    }
+
+    .all-link {
+      color: #4b883d;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      overflow: hidden;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(25, 72, 48, .07);
+      transition: transform .25s;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+    }
+
+    .product-image {
+      display: grid;
+      min-height: 220px;
+      place-items: center;
+      font-size: 7rem;
+      background: linear-gradient(140deg, #cbdcb8, #88ab70);
+    }
+
+    .product:nth-child(2) .product-image {
+      background: linear-gradient(140deg, #e3d1aa, #ab8962);
+    }
+
+    .product:nth-child(3) .product-image {
+      background: linear-gradient(140deg, #b9d8c1, #5f9868);
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px;
+    }
+
+    .product-name {
+      margin: 0 0 6px;
+      font-weight: bold;
+    }
+
+    .product-price {
+      color: #568d42;
+      font-weight: bold;
+    }
+
+    .add {
+      width: 37px;
+      height: 37px;
+      color: #21583a;
+      font-size: 1.25rem;
+      cursor: pointer;
+      background: #eaf3e5;
+      border: 0;
+      border-radius: 50%;
+    }
+
+    .care {
+      background: #e2eddd;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .care-visual {
+      display: grid;
+      min-height: 310px;
+      place-items: center;
+      font-size: 9rem;
+      background: linear-gradient(145deg, #7aa85e, #254f35);
+      border-radius: 18px;
+    }
+
+    .care-text p {
+      color: #567060;
+      line-height: 1.9;
+    }
+
+    .tips {
+      padding: 0;
+      list-style: none;
+    }
+
+    .tips li {
+      padding: 10px 0;
+      border-bottom: 1px solid #caddc7;
+    }
+
+    .tips li::before {
+      margin-left: 10px;
+      color: #4e8a3d;
+      content: "✓";
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      z-index: 200;
+      padding: 14px 20px;
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      background: var(--forest);
+      border-radius: 10px;
+      transform: translateY(100px);
+      transition: .3s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* تصميم الآيفون والجوال */
+    @media (max-width: 760px) {
+      .container {
+        max-width: none;
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+
+      .hero {
+        min-height: 570px;
+        align-items: flex-end;
+      }
+
+      .hero-video {
+        object-position: 62% center;
+      }
+
+      .hero::before {
+        background: linear-gradient(
+          180deg,
+          rgba(8, 41, 27, .42) 0%,
+          rgba(8, 41, 27, .78) 52%,
+          rgba(8, 41, 27, .95) 100%
+        );
+      }
+
+      .hero::after {
+        background: linear-gradient(
+          0deg,
+          rgba(8, 41, 27, .50),
+          transparent 55%
+        );
+      }
+
+      .hero-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 52px 0 46px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: block;
+        font-size: .78rem;
+      }
+
+      h1 {
+        max-width: 100%;
+        margin: 13px 0 16px;
+        font-size: clamp(2.35rem, 11vw, 3.25rem);
+        line-height: 1.18;
+        letter-spacing: -1px;
+        overflow-wrap: break-word;
+      }
+
+      .hero p {
+        max-width: 340px;
+        margin: 0 auto;
+        font-size: .96rem;
+        line-height: 1.9;
+      }
+
+      .button {
+        margin-top: 23px;
+        padding: 14px 22px;
+      }
+
+      .benefits,
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .benefit {
+        padding: 25px 20px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      h2 {
+        font-size: 1.65rem;
+      }
+
+      .product {
+        border-radius: 18px;
+      }
+
+      .product-image {
+        min-height: 190px;
+        font-size: 6rem;
+      }
+
+      .care-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .care-visual {
+        min-height: 220px;
+        font-size: 7rem;
+      }
+
+      .toast {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <main id="home">
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="media/plantVid.mp4" type="video/mp4">
+      </video>
+
+      <div class="container hero-content">
+        <span class="eyebrow">من الطبيعة إلى منزلك</span>
+
+        <h1>بيتٌ أخضر،<br>حياةٌ أجمل.</h1>
+
+        <p>
+          اكتشف مجموعتنا المختارة من النباتات المنزلية الصحية،
+          لتمنح مساحتك هدوءًا وجمالًا نابضًا بالحياة.
+        </p>
+
+        <a class="button" href="#plants">اكتشف النباتات ←</a>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="benefit">
+        <div>🌱</div>
+        <b>نباتات صحية</b>
+        <span>مختارة ومعتنى بها بعناية</span>
+      </div>
+
+      <div class="benefit">
+        <div>🚚</div>
+        <b>توصيل آمن</b>
+        <span>نغلف نباتاتك بحب</span>
+      </div>
+
+      <div class="benefit">
+        <div>💬</div>
+        <b>دعم مستمر</b>
+        <span>نرشدك في كل خطوة</span>
+      </div>
+    </section>
+
+    <section class="section container" id="plants">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">اختيارات هذا الموسم</span>
+          <h2>نباتات تحبها المساحات</h2>
+          <p>رفقاء جدد يضيفون الحياة لكل ركن.</p>
+        </div>
+
+        <a class="all-link" href="#plants">عرض الكل ←</a>
+      </div>
+
+      <div class="products">
+        <article class="product">
+          <div class="product-image">🪴</div>
+          <div class="product-info">
+            <div>
+              <p class="product-name">مونستيرا ديلوسا</p>
+              <span class="product-price">85 ر.س</span>
+            </div>
+            <button class="add" data-name="مونستيرا ديلوسا" aria-label="إضافة للسلة">+</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">🌵</div>
+          <div class="product-info">
+            <div>
+              <p class="product-name">سانسيفيريا</p>
+              <span class="product-price">65 ر.س</span>
+            </div>
+            <button class="add" data-name="سانسيفيريا" aria-label="إضافة للسلة">+</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product-image">🌿</div>
+          <div class="product-info">
+            <div>
+              <p class="product-name">بوتس ذهبي</p>
+              <span class="product-price">55 ر.س</span>
+            </div>
+            <button class="add" data-name="بوتس ذهبي" aria-label="إضافة للسلة">+</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section care" id="care">
+      <div class="container care-grid">
+        <div class="care-visual">🌿</div>
+
+        <div class="care-text">
+          <span class="eyebrow">عناية بسيطة</span>
+          <h2>نساعدك لتنمو معًا</h2>
+
+          <p>
+            كل نبتة تصل مع بطاقة عناية واضحة، لأننا نؤمن أن الجميع
+            يستطيع صنع مساحة خضراء مزدهرة.
+          </p>
+
+          <ul class="tips">
+            <li>إرشادات مناسبة لكل نوع نبات</li>
+            <li>دعم سريع من خبراء النباتات</li>
+            <li>نصائح موسمية عبر البريد</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    async function loadComponent(file, targetSelector) {
+      const target = document.querySelector(targetSelector);
+
+      if (!target) return;
+
+      try {
+        const response = await fetch(file);
+
+        if (!response.ok) {
+          throw new Error(`تعذر تحميل الملف: ${file}`);
+        }
+
+        target.innerHTML = await response.text();
+      } catch (error) {
+        target.innerHTML = "";
+        console.error(error);
+      }
+    }
+
+    function setupMobileMenu() {
+      const menuToggle = document.querySelector("#menu-toggle");
+      const mainNav = document.querySelector("#main-nav");
+
+      if (!menuToggle || !mainNav) return;
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+          "aria-label",
+          isOpen ? "إغلاق القائمة" : "فتح القائمة"
+        );
+      });
+
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    function setupCartToast() {
+      const toast = document.querySelector("#toast");
+
+      document.querySelectorAll(".add").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!toast) return;
+
+          const plantName = button.dataset.name || "المنتج";
+
+          toast.textContent = `تمت إضافة ${plantName} إلى السلة`;
+          toast.classList.add("show");
+
+          setTimeout(() => {
+            toast.classList.remove("show");
+          }, 2600);
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await Promise.all([
+        loadComponent("./header.html", "#header-placeholder"),
+        loadComponent("./footer.html", "#footer-placeholder")
+      ]);
+
+      setupMobileMenu();
+      setupCartToast();
+    });
+  </script>
+</body>
+</html>
+```

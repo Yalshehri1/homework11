@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دليل العناية بالنباتات المنزلية من Your Green House.">
+  <title>العناية بالنباتات | Your Green House</title>
+  <style>
+    :root { --forest:#123c2a; --green:#4d8a3f; --leaf:#6eaa51; --pale:#e2eeda; --cream:#f7faf6; --ink:#355545; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; color:var(--ink); font-family:Arial,sans-serif; background:radial-gradient(circle at 88% 16%,rgba(159,202,124,.28),transparent 27%),radial-gradient(circle at 8% 70%,rgba(110,170,81,.13),transparent 26%),var(--cream); }
+
+    .site-header { position:sticky; top:0; z-index:100; background:linear-gradient(115deg,rgba(247,250,246,.76),rgba(226,238,218,.58)); backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); border:1px solid rgba(255,255,255,.58); border-top:0; border-radius:0 0 30px 30px; box-shadow:0 10px 25px rgba(18,60,42,.10); }
+    .header-wrap { max-width:1180px; height:78px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:28px; direction:ltr; }
+    .brand { color:var(--forest); text-decoration:none; font-size:1.3rem; font-weight:800; letter-spacing:-.6px; white-space:nowrap; display:inline-flex; align-items:center; gap:10px; }
+    .brand-logo { width:46px; height:46px; flex:0 0 46px; object-fit:cover; border-radius:50%; border:2px solid #9fca7c; background:#fff; box-shadow:0 4px 12px rgba(18,60,42,.18); }
+    .brand .green { color:var(--leaf); }
+    .main-nav { display:flex; align-items:center; gap:27px; direction:rtl; }
+    .main-nav a { color:var(--ink); text-decoration:none; font-size:.94rem; font-weight:600; transition:color .2s ease; }
+    .main-nav a:hover,.main-nav a.active { color:var(--green); }
+    .header-actions { display:flex; align-items:center; gap:12px; direction:rtl; }
+    .header-icon { border:0; background:transparent; color:var(--forest); cursor:pointer; font-size:1.25rem; padding:8px; }
+    .shop-btn,.hero-cta { display:inline-block; background:var(--forest); color:#fff; border-radius:999px; padding:12px 20px; text-decoration:none; font-size:.9rem; font-weight:700; transition:background .2s ease,transform .2s ease; }
+    .shop-btn:hover,.hero-cta:hover { background:var(--green); transform:translateY(-2px); }
+    .menu-toggle { display:none; }
+
+    main { max-width:1180px; margin:auto; padding:58px 24px 72px; }
+    .hero { min-height:345px; overflow:hidden; display:grid; grid-template-columns:1.12fr .88fr; align-items:stretch; border-radius:32px; background:linear-gradient(125deg,rgba(18,60,42,.96),rgba(45,101,65,.90)); box-shadow:0 20px 42px rgba(18,60,42,.18); color:#fff; }
+    .hero-copy { padding:52px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+    .eyebrow { color:#c9eca9; font-size:.92rem; font-weight:700; margin:0 0 12px; }
+    h1 { font-size:clamp(2rem,4vw,3.45rem); line-height:1.2; margin:0; }
+    .hero p:not(.eyebrow) { max-width:510px; margin:18px 0 27px; line-height:1.9; color:#e5f1dd; }
+    .hero-visual { position:relative; min-height:280px; background:linear-gradient(90deg,rgba(18,60,42,.10),rgba(18,60,42,.24)),url('media/plantPhoto.jpg') center/cover; }
+    .hero-visual::after { content:'🌿'; position:absolute; left:22px; bottom:17px; width:70px; height:70px; display:grid; place-items:center; border-radius:50%; background:rgba(247,250,246,.85); font-size:2rem; box-shadow:0 8px 20px rgba(0,0,0,.18); }
+    .section-heading { text-align:center; margin:72px auto 28px; max-width:630px; }
+    .section-heading h2 { color:var(--forest); margin:0 0 11px; font-size:1.8rem; }
+    .section-heading p { line-height:1.8; margin:0; }
+    .care-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .care-card { padding:24px 20px; text-align:center; background:rgba(255,255,255,.60); border:1px solid rgba(255,255,255,.8); border-radius:24px; box-shadow:0 12px 28px rgba(18,60,42,.07); }
+    .care-icon { display:grid; place-items:center; width:56px; height:56px; margin:0 auto 16px; border-radius:18px; background:var(--pale); font-size:1.7rem; }
+    .care-card h3 { color:var(--forest); font-size:1.08rem; margin:0 0 9px; }
+    .care-card p { margin:0; font-size:.92rem; line-height:1.75; }
+    .guide { margin-top:30px; display:grid; grid-template-columns:.88fr 1.12fr; gap:24px; }
+    .guide-note,.schedule { border-radius:28px; padding:30px; }
+    .guide-note { color:#fff; background:linear-gradient(145deg,#6eaa51,#3f7d3d); }
+    .guide-note h2,.schedule h2 { margin:0 0 12px; font-size:1.5rem; }
+    .guide-note p { line-height:1.85; color:#f2faed; margin:0 0 22px; }
+    .tip-list { list-style:none; padding:0; margin:0; display:grid; gap:13px; }
+    .tip-list li { padding:12px 13px; border-radius:14px; background:rgba(255,255,255,.15); font-size:.93rem; }
+    .tip-list li::before { content:'✓'; margin-left:9px; font-weight:bold; }
+    .schedule { background:rgba(255,255,255,.65); box-shadow:0 12px 28px rgba(18,60,42,.07); }
+    .schedule h2 { color:var(--forest); }
+    table { border-collapse:collapse; width:100%; overflow:hidden; border-radius:15px; font-size:.92rem; }
+    th,td { text-align:right; padding:14px 12px; border-bottom:1px solid rgba(110,170,81,.2); }
+    th { color:var(--forest); background:rgba(226,238,218,.72); }
+    tr:last-child td { border-bottom:0; }
+    .faq { max-width:810px; margin:30px auto 0; display:grid; gap:12px; }
+    details { border-radius:17px; padding:0 18px; background:rgba(255,255,255,.60); box-shadow:0 8px 20px rgba(18,60,42,.05); }
+    summary { cursor:pointer; padding:18px 0; color:var(--forest); font-weight:700; }
+    details p { margin:0; padding:0 0 18px; line-height:1.8; }
+    footer { padding:24px; text-align:center; color:#5c7465; font-size:.88rem; }
+    @media (max-width:850px) { .care-grid { grid-template-columns:repeat(2,1fr); } .hero,.guide { grid-template-columns:1fr; } .hero-visual { min-height:220px; } }
+    @media (max-width:760px) { .header-wrap { height:68px; padding:0 18px; } .brand { font-size:1.08rem; gap:8px; } .brand-logo { width:39px; height:39px; flex-basis:39px; } .menu-toggle { display:block; } .site-header { border-radius:0 0 22px 22px; } .main-nav { display:none; position:absolute; left:0; right:0; top:68px; padding:18px 24px 22px; background:rgba(247,250,246,.96); backdrop-filter:blur(16px); border-radius:0 0 22px 22px; flex-direction:column; align-items:flex-start; box-shadow:0 12px 20px rgba(18,60,42,.09); } .main-nav.open { display:flex; } .shop-btn { display:none; } main { padding:36px 18px 52px; } .hero-copy { padding:38px 27px; } .care-grid { grid-template-columns:1fr; } .guide-note,.schedule { padding:24px 19px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-wrap">
+      <a class="brand" href="index.html#home" aria-label="your green house - الرئيسية">
+        <img class="brand-logo" src="media/plantPhoto.jpg" alt="شعار Your Green House">
+        <span>your <span class="green">green</span> house</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html#home">الرئيسية</a>
+        <a href="index.html#plants">النباتات</a>
+        <a href="index.html#benefits">لماذا نحن</a>
+        <a class="active" href="caring.html">العناية</a>
+        <a href="contact-us.html">اتصل بنا</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-icon menu-toggle" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">☰</button>
+        <button class="header-icon" type="button" aria-label="البحث">⌕</button>
+        <a class="shop-btn" href="index.html#plants">تسوّق الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">دليل Your Green House</p>
+        <h1 id="page-title">نباتات سعيدة،<br>مساحات أكثر حياة.</h1>
+        <p>العناية بالنباتات بسيطة عندما تعرف احتياجاتها الأساسية. ابدأ بهذه الخطوات الصغيرة، ودع نباتاتك تنمو بجمال وهدوء.</p>
+        <a class="hero-cta" href="#care-basics">ابدأ الدليل</a>
+      </div>
+      <div class="hero-visual" role="img" aria-label="نبتة منزلية خضراء"></div>
+    </section>
+
+    <section id="care-basics" aria-labelledby="basics-title">
+      <div class="section-heading">
+        <h2 id="basics-title">أساسيات العناية</h2>
+        <p>أربع عادات بسيطة تصنع فرقًا كبيرًا في صحة النباتات المنزلية.</p>
+      </div>
+      <div class="care-grid">
+        <article class="care-card"><div class="care-icon">☀️</div><h3>الضوء المناسب</h3><p>ضع النبتة قرب ضوء طبيعي ساطع وغير مباشر، وتجنب الشمس القوية لساعات طويلة.</p></article>
+        <article class="care-card"><div class="care-icon">💧</div><h3>ريّ بذكاء</h3><p>افحص أول 2–3 سم من التربة. اسقِ فقط عندما تشعر أن السطح أصبح جافًا.</p></article>
+        <article class="care-card"><div class="care-icon">🌬️</div><h3>تهوية لطيفة</h3><p>امنح نبتتك هواءً متجددًا، مع إبعادها عن تيار المكيف البارد أو الحار المباشر.</p></article>
+        <article class="care-card"><div class="care-icon">🌱</div><h3>تربة وتغذية</h3><p>استخدم أصيصًا مثقوبًا وتربة جيدة التصريف، وأضف السماد باعتدال في موسم النمو.</p></article>
+      </div>
+    </section>
+
+    <section class="guide" aria-label="خطة العناية الأسبوعية">
+      <article class="guide-note">
+        <h2>تذكّر دائمًا</h2>
+        <p>الإفراط في الري هو أكثر سبب شائع لتعب النباتات. راقب التربة قبل أن تسقي، وليس فقط التقويم.</p>
+        <ul class="tip-list">
+          <li>أدر الأصيص قليلًا كل أسبوع.</li>
+          <li>امسح الغبار عن الأوراق بلطف.</li>
+          <li>أزل الأوراق الجافة عند ظهورها.</li>
+        </ul>
+      </article>
+      <article class="schedule">
+        <h2>روتين عناية سهل</h2>
+        <table>
+          <thead><tr><th>الموعد</th><th>ماذا تفعل؟</th><th>لماذا؟</th></tr></thead>
+          <tbody>
+            <tr><td>مرتان أسبوعيًا</td><td>فحص رطوبة التربة</td><td>لتحديد الحاجة الفعلية للماء</td></tr>
+            <tr><td>مرة أسبوعيًا</td><td>تدوير الأصيص</td><td>لنمو متوازن باتجاه الضوء</td></tr>
+            <tr><td>مرة شهريًا</td><td>تنظيف الأوراق</td><td>لمساعدة النبتة على التنفس</td></tr>
+            <tr><td>كل 4–6 أسابيع</td><td>تسميد خفيف</td><td>لدعم النمو في الربيع والصيف</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <div class="section-heading"><h2 id="faq-title">أسئلة شائعة</h2><p>إجابات سريعة لأكثر المواقف التي قد تقابلها.</p></div>
+      <div class="faq">
+        <details><summary>كيف أعرف أن نبتتي تحتاج ماءً؟</summary><p>أدخل إصبعك في التربة لمسافة بسيطة؛ إن كانت جافة فغالبًا حان وقت الري. أما إن كانت رطبة، فانتظر يومين ثم افحصها مجددًا.</p></details>
+        <details><summary>لماذا تتحول أطراف الأوراق إلى اللون البني؟</summary><p>قد يكون ذلك بسبب جفاف الجو، أو قلة الماء، أو تراكم الأملاح. قص الأطراف المتضررة برفق وراجع روتين الري.</p></details>
+        <details><summary>هل تحتاج جميع النباتات إلى ضوء الشمس؟</summary><p>نعم، لكن ليس بالطريقة نفسها. معظم النباتات المنزلية تفضل ضوءًا طبيعيًا غير مباشر بدل التعرض المباشر للشمس.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Your Green House — نزرع الجمال في كل زاوية.</footer>
+  <script>
+    const menuToggle = document.querySelector('#menu-toggle');
+    const mainNav = document.querySelector('#main-nav');
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+  </script>
+</body>
+</html>

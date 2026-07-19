@@ -1,0 +1,194 @@
+<!-- Header component | Your Green House -->
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(115deg, rgba(247,250,246,.76), rgba(226,238,218,.58));
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255,255,255,.58);
+    border-top: 0;
+    border-radius: 0 0 30px 30px;
+    box-shadow: 0 10px 25px rgba(18,60,42,.10);
+    font-family: Arial, sans-serif;
+  }
+
+  .header-wrap {
+    max-width: 1180px;
+    height: 78px;
+    margin: auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .brand {
+    color: #123c2a;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -.6px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand span { color: #6eaa51; }
+  .brand > span { color: #123c2a; }
+
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 2px solid #9fca7c;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(18, 60, 42, .18);
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+  }
+
+  .main-nav a {
+    color: #355545;
+    text-decoration: none;
+    font-size: .94rem;
+    font-weight: 600;
+    transition: color .2s ease;
+  }
+
+  .main-nav a:hover,
+  .main-nav a.active {
+    color: #4d8a3f;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-icon {
+    border: 0;
+    background: transparent;
+    color: #123c2a;
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 8px;
+  }
+
+  .shop-btn {
+    background: #123c2a;
+    color: white;
+    border-radius: 999px;
+    padding: 11px 18px;
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 700;
+    transition: background .2s ease, transform .2s ease;
+  }
+
+  .shop-btn:hover {
+    background: #4d8a3f;
+    transform: translateY(-2px);
+  }
+
+  .menu-toggle { display: none; }
+
+  @media (max-width: 760px) {
+    .header-wrap {
+      height: 68px;
+      padding: 0 18px;
+    }
+
+    .brand {
+      font-size: 1.08rem;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      width: 39px;
+      height: 39px;
+      flex-basis: 39px;
+    }
+
+    .menu-toggle { display: block; }
+
+    .site-header { border-radius: 0 0 22px 22px; }
+
+    .main-nav {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 68px;
+      padding: 18px 24px 22px;
+      background: rgba(247,250,246,.94);
+      backdrop-filter: blur(16px);
+      border-radius: 0 0 22px 22px;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 12px 20px rgba(18,60,42,.09);
+    }
+
+    .main-nav.open { display: flex; }
+    .shop-btn { display: none; }
+  }
+</style>
+
+<header class="site-header">
+  <div class="header-wrap">
+    <a class="brand" href="#home" aria-label="your green house - الرئيسية">
+      <img class="brand-logo" src="media/plantPhoto.jpg" alt="شعار Your Green House">
+      <span>your <span>green</span> house</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="#home">الرئيسية</a>
+      <a href="#plants">النباتات</a>
+      <a href="#benefits">لماذا نحن</a>
+      <a href="caring.html">العناية</a>
+      <a href="contact-us.html">اتصل بنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="header-icon menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="فتح القائمة"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        ☰
+      </button>
+
+      <button class="header-icon" type="button" aria-label="البحث">⌕</button>
+      <a class="shop-btn" href="#plants">تسوّق الآن</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menuToggle = document.querySelector('#menu-toggle');
+  const mainNav = document.querySelector('#main-nav');
+
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'إغلاق القائمة' : 'فتح القائمة'
+    );
+  });
+</script>
